@@ -41,9 +41,21 @@ INSTALLED_APPS = [
     "rest_framework",
     "accounts",
     "services",
+    "bookings",
+    "payments",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',  # if using token
+        'rest_framework_simplejwt.authentication.JWTAuthentication',  # if using JWT
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
